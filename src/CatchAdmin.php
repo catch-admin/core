@@ -23,7 +23,7 @@ use Illuminate\Support\Str;
 
 class CatchAdmin
 {
-    public const string VERSION = '1.3.6';
+    public const string VERSION = '1.3.7';
 
     /**
      * version
