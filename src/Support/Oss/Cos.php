@@ -26,7 +26,30 @@ class Cos implements OssInterface
      */
     public function token(): array
     {
+        return $this->issueToken(null);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function tokenForObject(string $objectKey): array
+    {
+        if (! preg_match('/\A[a-zA-Z0-9_-]{1,128}\.[a-zA-Z0-9]{1,32}\z/', $objectKey)) {
+            throw new \InvalidArgumentException('Invalid upload object key');
+        }
+
+        return $this->issueToken($objectKey);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function issueToken(?string $objectKey): array
+    {
         $config = $this->config();
+        if ($objectKey !== null) {
+            $config['allowPrefix'] = [$objectKey];
+        }
         $appId = substr($config['bucket'], 1 + strripos($config['bucket'], '-'));
         $resources = [];
 
