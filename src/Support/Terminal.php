@@ -2,7 +2,6 @@
 namespace Catch\Support;
 
 use Illuminate\Contracts\Process\ProcessResult;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Process;
 
 class Terminal
@@ -70,13 +69,12 @@ class Terminal
 
 
     /**
-     * 获取环境变量
+     * 向子进程传递环境变量，禁止记录其内容
      */
     public function setProcessEnv(array $env): static
     {
         $this->env = array_merge($this->env, $env);
 
-        Log::info(json_encode($this->env, JSON_PRETTY_PRINT));
         return $this;
     }
 
