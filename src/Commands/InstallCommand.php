@@ -618,8 +618,8 @@ class InstallCommand extends CatchCommand
 
         $devCommand[0] = 'Composer\\Config::disableProcessTimeout';
 
-        $devStr = <<<STR
-npx concurrently -c \"#93c5fd,#c4b5fd\" \"cd web && yarn dev\" \"php artisan serve --host={host} --port={port}\" --names='vite,server'
+        $devStr = <<<'STR'
+npx concurrently -c "#93c5fd,#c4b5fd" "cd web && yarn dev" "php artisan serve --host={host} --port={port}" --names='vite,server'
 STR;
 
         $devCommand[1] = Str::of($devStr)->replace(['{host}', '{port}'], [$host, $port])->toString();
